@@ -20,9 +20,17 @@ const userSchema = new Schema({
         type: String,
         required: true,
         minlength: 6
+    },
+    role:{
+        type: String,
+        enum: ["user", "admin"],
+        default: "user"
+    },
+    isVerified: {
+        type: Boolean,
+        default: false
     }
-},
- {timestamps: true},
+}, {timestamps: true},
 );
 
 export const User = mongoose.model("User", userSchema);
