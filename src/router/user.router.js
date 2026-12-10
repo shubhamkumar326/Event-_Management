@@ -1,11 +1,11 @@
 import {Router} from "express";
-import {registerUser,
-        loginUser,
-    } from "../controllers/user.controller.js";
+import {register,
+        login,
+    } from "../controllers/register.js";
 
 const router = Router();
 
-router.route("/register").post(registerUser);
-router.route("/login").post(loginUser);
+router.route("/register").post(register);
+router.route("/login").post(login);
 
 export default router;

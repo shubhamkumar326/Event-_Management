@@ -1,7 +1,8 @@
-const nodemailer = require('nodemailer');
-const dotenv = require('dotenv');
-
-dotenv.config();
+import nodemailer from 'nodemailer';
+import dotenv from 'dotenv';
+dotenv.config({
+    path: './.env'
+});
 
 const transporter = nodemailer.createTransport({
     service: 'gmail',
@@ -59,4 +60,4 @@ const sendOTPEmail = async (userEmail, otp, type) => {
     }
 };
 
-module.exports = { sendBookingEmail, sendOTPEmail };
+export { sendBookingEmail, sendOTPEmail };
