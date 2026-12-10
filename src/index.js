@@ -1,8 +1,6 @@
-/*
 import dotenv from "dotenv";
-
-
-
+import connectDB from "./DB/user.db.js";
+import app from "./app.js";
 
 dotenv.config({
     path: "./.env"
@@ -17,15 +15,3 @@ connectDB()
 .catch((error)=>{
     console.log("error", error);
 })
-*/
-
-
-
-import dotenv from "dotenv";
-import connectDB from "./DB/user.db.js";
-
-dotenv.config({
-    path: "./.env"
-});
-
-connectDB();
