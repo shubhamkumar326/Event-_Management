@@ -12,7 +12,14 @@ app.use(cors({
 //routes
 
 import userRoutes from "./router/user.router.js";
+import eventRoutes from "./router/event.route.js";
+import bookingRoutes from "./router/booking.js";
 app.use("/api/v1/users", userRoutes);
+app.use("/api/v1/events", eventRoutes);
+app.use("/api/v1/bookings", bookingRoutes);
+
+
+
 
 
 

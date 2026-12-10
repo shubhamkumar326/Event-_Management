@@ -1,6 +1,5 @@
-const Event = require('../models/Event');
-
-exports.getEvents = async (req, res) => {
+import { Event } from '../models/Event.model.js';
+const getEvents = async (req, res) => {
     try {
         const filters = {};
         if (req.query.category) filters.category = req.query.category;
@@ -13,7 +12,7 @@ exports.getEvents = async (req, res) => {
     }
 };
 
-exports.getEventById = async (req, res) => {
+const getEventById = async (req, res) => {
     try {
         const event = await Event.findById(req.params.id).populate('createdBy', 'name email');
         if (!event) return res.status(404).json({ message: 'Event not found' });
@@ -23,7 +22,7 @@ exports.getEventById = async (req, res) => {
     }
 };
 
-exports.createEvent = async (req, res) => {
+const createEvent = async (req, res) => {
     try {
         const { title, description, date, location, category, totalSeats, ticketPrice, image } = req.body;
         const event = await Event.create({
@@ -44,7 +43,7 @@ exports.createEvent = async (req, res) => {
     }
 };
 
-exports.updateEvent = async (req, res) => {
+ const updateEvent = async (req, res) => {
     try {
         const event = await Event.findByIdAndUpdate(req.params.id, req.body, { new: true });
         if (!event) return res.status(404).json({ message: 'Event not found' });
@@ -54,7 +53,7 @@ exports.updateEvent = async (req, res) => {
     }
 };
 
-exports.deleteEvent = async (req, res) => {
+const deleteEvent = async (req, res) => {
     try {
         const event = await Event.findByIdAndDelete(req.params.id);
         if (!event) return res.status(404).json({ message: 'Event not found' });
@@ -63,3 +62,11 @@ exports.deleteEvent = async (req, res) => {
         res.status(500).json({ message: 'Server Error', error: error.message });
     }
 };
+
+export { 
+    getEvents,
+    getEventById,
+    createEvent,
+    updateEvent,
+    deleteEvent
+};  
